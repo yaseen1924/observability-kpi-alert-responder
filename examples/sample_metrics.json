@@ -1,0 +1,23 @@
+[
+  {
+    "service": "orders-api",
+    "latency_p95_ms": 1120.5,
+    "error_5xx_rate_pct": 3.8,
+    "memory_utilization_pct": 72.0,
+    "pod_restarts": 1
+  },
+  {
+    "service": "billing-worker",
+    "latency_p95_ms": 310.0,
+    "error_5xx_rate_pct": 0.4,
+    "memory_utilization_pct": 94.2,
+    "pod_restarts": 4
+  },
+  {
+    "service": "catalog-service",
+    "latency_p95_ms": 180.0,
+    "error_5xx_rate_pct": 0.1,
+    "memory_utilization_pct": 55.0,
+    "pod_restarts": 0
+  }
+]

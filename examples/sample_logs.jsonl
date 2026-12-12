@@ -1,0 +1,10 @@
+{"timestamp": "2026-12-12T08:00:00Z", "service": "orders-api", "source_ip": "10.20.1.15", "event_type": "http", "status_code": 200, "user": "svc", "message": "GET /orders 200"}
+{"timestamp": "2026-12-12T08:01:00Z", "service": "auth-gateway", "source_ip": "198.51.100.44", "event_type": "auth_failure", "status_code": 401, "user": "admin", "message": "Invalid credentials"}
+{"timestamp": "2026-12-12T08:01:20Z", "service": "auth-gateway", "source_ip": "198.51.100.44", "event_type": "auth_failure", "status_code": 401, "user": "root", "message": "Invalid credentials"}
+{"timestamp": "2026-12-12T08:01:40Z", "service": "auth-gateway", "source_ip": "198.51.100.44", "event_type": "auth_failure", "status_code": 401, "user": "secops", "message": "Invalid credentials"}
+{"timestamp": "2026-12-12T08:02:00Z", "service": "auth-gateway", "source_ip": "198.51.100.44", "event_type": "auth_failure", "status_code": 401, "user": "deploy", "message": "Invalid credentials"}
+{"timestamp": "2026-12-12T08:02:15Z", "service": "auth-gateway", "source_ip": "198.51.100.44", "event_type": "auth_failure", "status_code": 401, "user": "ops", "message": "Invalid credentials"}
+{"timestamp": "2026-12-12T08:02:30Z", "service": "auth-gateway", "source_ip": "198.51.100.44", "event_type": "auth_failure", "status_code": 401, "user": "audit", "message": "Invalid credentials"}
+{"timestamp": "2026-12-12T08:03:00Z", "service": "orders-api", "source_ip": "10.20.1.25", "event_type": "http", "status_code": 502, "user": "svc", "message": "Upstream timeout"}
+{"timestamp": "2026-12-12T08:03:10Z", "service": "orders-api", "source_ip": "10.20.1.26", "event_type": "http", "status_code": 503, "user": "svc", "message": "Service unavailable"}
+{"timestamp": "2026-12-12T08:03:20Z", "service": "orders-api", "source_ip": "10.20.1.27", "event_type": "http", "status_code": 500, "user": "svc", "message": "Unhandled exception"}
