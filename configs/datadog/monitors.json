@@ -1,0 +1,46 @@
+{
+  "monitors": [
+    {
+      "name": "[Prod] Kubernetes CrashLoopBackOff Detected",
+      "type": "metric alert",
+      "query": "sum(last_5m):sum:kubernetes_state.container.restarts{env:prod} by {kube_namespace,pod_name} > 3",
+      "message": "Pod restarting repeatedly in production cluster. Escalate to @servicenow-platform-sre.",
+      "tags": ["env:prod", "team:platform-sre", "severity:p2"],
+      "options": {
+        "thresholds": {
+          "critical": 3,
+          "warning": 2
+        },
+        "notify_no_data": false
+      }
+    },
+    {
+      "name": "[SecOps] Auth Gateway Brute-Force Failure Burst",
+      "type": "log alert",
+      "query": "logs(\"service:auth-gateway status:401\").index(\"*\").rollup(\"count\").by(\"network.client.ip\").last(\"5m\") > 15",
+      "message": "Potential credential stuffing detected against auth-gateway. Trigger WAF IP block review.",
+      "tags": ["env:prod", "team:secops", "severity:p1"],
+      "options": {
+        "thresholds": {
+          "critical": 15,
+          "warning": 8
+        },
+        "notify_no_data": false
+      }
+    },
+    {
+      "name": "[SRE] Container Memory Saturation > 90%",
+      "type": "metric alert",
+      "query": "avg(last_10m):avg:kubernetes.memory.working_set{env:prod} / avg:kubernetes.memory.limits{env:prod} * 100 > 90",
+      "message": "Memory pressure approaching OOMKill limit.",
+      "tags": ["env:prod", "team:platform-sre", "severity:p2"],
+      "options": {
+        "thresholds": {
+          "critical": 90,
+          "warning": 80
+        },
+        "notify_no_data": false
+      }
+    }
+  ]
+}

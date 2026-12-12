@@ -1,0 +1,35 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "API Latency p95 & 5xx Errors",
+        "metrics": [
+          ["AWS/ApplicationELB", "TargetResponseTime", {"stat": "p95"}],
+          ["AWS/ApplicationELB", "HTTPCode_Target_5XX_Count", {"stat": "Sum", "yAxis": "right"}]
+        ],
+        "period": 60,
+        "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Security Unauthorized API Calls",
+        "metrics": [
+          ["CloudTrailMetrics", "UnauthorizedAttemptCount", {"stat": "Sum"}]
+        ],
+        "period": 300,
+        "region": "us-east-1"
+      }
+    }
+  ]
+}

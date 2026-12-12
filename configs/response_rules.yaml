@@ -1,0 +1,33 @@
+slo_thresholds:
+  latency_p95_ms_max: 800
+  error_5xx_rate_pct_max: 2.0
+  memory_utilization_pct_max: 90.0
+  pod_restarts_max: 3
+  auth_failures_window_seconds: 300
+  auth_failures_threshold: 5
+
+correlation:
+  deduplicate_by:
+    - alert_type
+    - service
+    - source_entity
+
+routing:
+  P1:
+    servicenow_impact: "1 - High"
+    servicenow_urgency: "1 - High"
+    assignment_group: "SecOps-Incident-Response"
+    jira_priority: "Highest"
+    runbook: "RB-SEC-001-BruteForce-Containment"
+  P2:
+    servicenow_impact: "2 - Medium"
+    servicenow_urgency: "1 - High"
+    assignment_group: "Cloud-Platform-SRE"
+    jira_priority: "High"
+    runbook: "RB-SRE-004-Service-Degradation"
+  P3:
+    servicenow_impact: "2 - Medium"
+    servicenow_urgency: "2 - Medium"
+    assignment_group: "Cloud-Platform-SRE"
+    jira_priority: "Medium"
+    runbook: "RB-SRE-008-Resource-Saturation"

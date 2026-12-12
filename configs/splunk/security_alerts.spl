@@ -1,0 +1,24 @@
+# Splunk Saved Search & Security Alert Queries
+
+## 1. SSH / API Brute-Force Authentication Burst (5-minute window)
+index=security sourcetype IN ("linux_secure", "api_gateway_auth") action="failure"
+| bin _time span=5m
+| stats count AS failed_attempts values(user) AS targeted_users BY _time, src_ip, service
+| where failed_attempts >= 5
+| sort - failed_attempts
+
+## 2. HTTP 5xx Error Spike by Service Endpoint
+index=app_logs sourcetype="nginx:access" status>=500
+| bin _time span=5m
+| stats count AS error_5xx_count BY _time, service, uri_path
+| where error_5xx_count >= 10
+
+## 3. Kubernetes Pod OOMKilled / CrashLoopBackOff Detection
+index=k8s_events reason IN ("BackOff", "OOMKilling")
+| stats count AS event_count BY namespace, pod_name, reason
+| where event_count >= 3
+
+## 4. Privileged Sudo Escalation Outside Approved Automation Accounts
+index=security sourcetype="linux_secure" process="sudo"
+| search NOT user IN ("secops-automation", "ansible")
+| stats count BY host, user, command

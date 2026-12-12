@@ -1,0 +1,40 @@
+{
+  "alarms": [
+    {
+      "AlarmName": "OrdersAPI-High5xxErrorRate",
+      "AlarmDescription": "Triggers when HTTP 5xx error percentage exceeds 2% over 2 consecutive periods",
+      "Namespace": "AWS/ApplicationELB",
+      "MetricName": "HTTPCode_Target_5XX_Count",
+      "Statistic": "Sum",
+      "Period": 60,
+      "EvaluationPeriods": 2,
+      "Threshold": 20.0,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching"
+    },
+    {
+      "AlarmName": "OrdersAPI-LatencyP95Breach",
+      "AlarmDescription": "Triggers when API target response time p95 exceeds 800ms",
+      "Namespace": "AWS/ApplicationELB",
+      "MetricName": "TargetResponseTime",
+      "ExtendedStatistic": "p95",
+      "Period": 60,
+      "EvaluationPeriods": 3,
+      "Threshold": 0.8,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching"
+    },
+    {
+      "AlarmName": "CloudTrail-UnauthorizedApiSpike",
+      "AlarmDescription": "Triggers on unauthorized IAM/KMS API calls indicating credential probing",
+      "Namespace": "CloudTrailMetrics",
+      "MetricName": "UnauthorizedAttemptCount",
+      "Statistic": "Sum",
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "Threshold": 5.0,
+      "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+      "TreatMissingData": "notBreaching"
+    }
+  ]
+}
